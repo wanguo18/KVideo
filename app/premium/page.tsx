@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { Home } from 'lucide-react';
 import { Suspense } from 'react';
 import { SearchForm } from '@/components/search/SearchForm';
 import { NoResults } from '@/components/search/NoResults';
@@ -28,6 +30,19 @@ function PremiumHomePage() {
         <div className="min-h-screen bg-black">
             {/* Glass Navbar */}
             <Navbar onReset={handleReset} isPremiumMode={true} />
+            
+            {/* 返回主页按钮 */}
+            <div className="max-w-7xl mx-auto px-4 mt-4">
+                <Link
+                    href="/"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:border-[var(--accent-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all duration-200 cursor-pointer"
+                    aria-label="返回主页"
+                    title="返回主页"
+                >
+                    <Home size={16} />
+                    <span className="text-sm font-medium">Home</span>
+                </Link>
+            </div>
 
             {/* Search Form - Separate from navbar */}
             <div className="max-w-7xl mx-auto px-4 mt-6 mb-8 relative" style={{
