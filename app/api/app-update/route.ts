@@ -12,7 +12,7 @@ import type {
   AppUpdateResponse,
 } from '@/lib/types/app-update';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const MANIFEST_PATH = 'app-release.json';
@@ -205,7 +205,7 @@ export async function GET() {
     return Response.json(
       buildResponse(repository, branch, {
         status: 'check-failed',
-        error: '无法获取远程版本信息。',
+        error: '鏃犳硶鑾峰彇杩滅▼鐗堟湰淇℃伅銆?,
       }),
       { status: 200 },
     );
@@ -213,7 +213,7 @@ export async function GET() {
     return Response.json(
       buildResponse(repository, branch, {
         status: 'check-failed',
-        error: error instanceof Error ? error.message : '未知错误',
+        error: error instanceof Error ? error.message : '鏈煡閿欒',
       }),
       { status: 200 },
     );
