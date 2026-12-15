@@ -205,7 +205,7 @@ export async function GET() {
     return Response.json(
       buildResponse(repository, branch, {
         status: 'check-failed',
-        error: '鏃犳硶鑾峰彇杩滅▼鐗堟湰淇℃伅銆?,
+        error: '无法获取远程版本信息。',
       }),
       { status: 200 },
     );
@@ -213,7 +213,7 @@ export async function GET() {
     return Response.json(
       buildResponse(repository, branch, {
         status: 'check-failed',
-        error: error instanceof Error ? error.message : '鏈煡閿欒',
+        error: error instanceof Error ? error.message : '未知错误',
       }),
       { status: 200 },
     );
