@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { buildDoubanImageCandidates } from '@/lib/server/douban-image';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 const REQUEST_HEADERS = {
     'User-Agent':
