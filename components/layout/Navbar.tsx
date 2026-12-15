@@ -92,7 +92,7 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                                     <Crown size={16} className="text-[var(--accent-color)]" />
                                     <span className="text-xs sm:text-sm font-medium">Premium</span>
                                 </Link>
-                            )}
+                            
                             
                             {/* User Info */}
                             {session && (
