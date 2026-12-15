@@ -81,7 +81,7 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                             )}
 
                             {/* Premium Link */}
-                            {!isPremiumMode && (
+                            
                                 <Link
                                     href="/premium"
                                     className="h-8 sm:h-10 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] hover:border-[var(--accent-color)] transition-all duration-200 cursor-pointer"
