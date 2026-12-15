@@ -9,7 +9,7 @@ import { Icons } from '@/components/ui/Icon';
 import { siteConfig } from '@/lib/config/site-config';
 import { getSession, clearSession, hasPermission, type AuthSession } from '@/lib/store/auth-store';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
-import { LogOut, Crown } from 'lucide-react';
+import { LogOut, Crown, Home } from 'lucide-react';
 
 interface NavbarProps {
     onReset: () => void;
@@ -80,19 +80,33 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                             </Link>
                             )}
 
-                            {/* Premium Link */}
-                            {!isPremiumMode && (
-                                <Link
-                                    href="/premium"
-                                    className="h-8 sm:h-10 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] hover:border-[var(--accent-color)] transition-all duration-200 cursor-pointer"
-                                    aria-label="Premium"
-                                    title="Premium"
-                                    data-focusable
-                                >
-                                    <Crown size={16} className="text-[var(--accent-color)]" />
-                                    <span className="text-xs sm:text-sm font-medium">VIP</span>
-                                </Link>
-                            )}
+                            
+                           {/* Premium / 返回主页按钮 */}
+                           {isPremiumMode ? (
+                               <Link
+                                   href="/"
+                                   onClick={onReset}
+                                   className="h-8 sm:h-10 flex shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:border-[var(--accent-color)] transition-all duration-200 cursor-pointer"
+                                   aria-label="返回主页"
+                                   title="返回主页"
+                                   data-focusable
+                               >
+                                   <Home size={16} className="text-[var(--accent-color)]" />
+                                   <span className="text-xs sm:text-sm font-medium">Home</span>
+                               </Link>
+                           ) : (
+                               <Link
+                                   href="/premium"
+                                   className="h-8 sm:h-10 flex shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:border-[var(--accent-color)] transition-all duration-200 cursor-pointer"
+                                   aria-label="Premium"
+                                   title="Premium"
+                                   data-focusable
+                               >
+                                   <Crown size={16} className="text-[var(--accent-color)]" />
+                                   <span className="text-xs sm:text-sm font-medium">VIP</span>
+                               </Link>
+                           )}
+
                             
                             {/* User Info */}
                             {session && (
