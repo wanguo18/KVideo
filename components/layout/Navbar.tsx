@@ -9,7 +9,7 @@ import { Icons } from '@/components/ui/Icon';
 import { siteConfig } from '@/lib/config/site-config';
 import { getSession, clearSession, hasPermission, type AuthSession } from '@/lib/store/auth-store';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
-import { LogOut } from 'lucide-react';
+import { LogOut, Crown } from 'lucide-react';
 
 interface NavbarProps {
     onReset: () => void;
@@ -80,6 +80,20 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                             </Link>
                             )}
 
+                            {/* Premium Link */}
+                            {!isPremiumMode && (
+                                <Link
+                                    href="/premium"
+                                    className="h-8 sm:h-10 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] hover:border-[var(--accent-color)] transition-all duration-200 cursor-pointer"
+                                    aria-label="Premium"
+                                    title="Premium"
+                                    data-focusable
+                                >
+                                    <Crown size={16} className="text-[var(--accent-color)]" />
+                                    <span className="text-xs sm:text-sm font-medium">Premium</span>
+                                </Link>
+                            )}
+                            
                             {/* User Info */}
                             {session && (
                                 <div className="flex items-center gap-1 sm:gap-2">
