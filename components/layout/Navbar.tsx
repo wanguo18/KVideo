@@ -9,7 +9,7 @@ import { Icons } from '@/components/ui/Icon';
 import { siteConfig } from '@/lib/config/site-config';
 import { getSession, clearSession, hasPermission, type AuthSession } from '@/lib/store/auth-store';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
-import { LogOut } from 'lucide-react';
+import { LogOut, Sparkles } from 'lucide-react';
 
 interface NavbarProps {
     onReset: () => void;
@@ -77,6 +77,19 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                                 data-focusable
                             >
                                 <Icons.TV size={16} className="sm:w-5 sm:h-5" />
+                            </Link>
+                            )}
+
+                            {/* Premium Link - show on main navbar */}
+                            {!isPremiumMode && (
+                            <Link
+                                href="/premium"
+                                className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all duration-200 cursor-pointer"
+                                aria-label="Premium"
+                                title="Premium"
+                                data-focusable
+                            >
+                                <Sparkles size={16} className="sm:w-5 sm:h-5" />
                             </Link>
                             )}
 
